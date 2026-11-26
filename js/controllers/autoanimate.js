@@ -425,7 +425,7 @@ export default class AutoAnimate {
 		let reserved = [];
 
 		// Remove duplicate pairs
-		return pairs.filter( ( pair, index ) => {
+		return pairs.filter( ( pair, _ ) => {
 			if( reserved.indexOf( pair.to ) === -1 ) {
 				reserved.push( pair.to );
 				return true;
@@ -543,7 +543,7 @@ export default class AutoAnimate {
 		let fromMatches = {};
 		let toMatches = {};
 
-		[].slice.call( fromScope.querySelectorAll( selector ) ).forEach( ( element, i ) => {
+		[].slice.call( fromScope.querySelectorAll( selector ) ).forEach( ( element, _ ) => {
 			const key = serializer( element );
 			if( typeof key === 'string' && key.length ) {
 				fromMatches[key] = fromMatches[key] || [];
@@ -551,7 +551,7 @@ export default class AutoAnimate {
 			}
 		} );
 
-		[].slice.call( toScope.querySelectorAll( selector ) ).forEach( ( element, i ) => {
+		[].slice.call( toScope.querySelectorAll( selector ) ).forEach( ( element, _ ) => {
 			const key = serializer( element );
 			toMatches[key] = toMatches[key] || [];
 			toMatches[key].push( element );
